@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EC">
+<title>Happy New Year 2027, Jyoti Api</title>
+<meta name="description" content="A little mood board from Sabbir in Dinajpur to Jyoti Api in Khulna.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F7F3EC;--rose:#EED8D3;--sage:#DCE4DC;--sand:#EFEAE1;--card:#FCFAF5;
+  --ink:#2F2A26;--soft:#6B6158;--line:#CDBFA8;--brass:#A88A55;--deep-rose:#9B5F58;--deep-sage:#56695A;
+  --serif:'Cormorant Garamond','Playfair Display',Georgia,serif;
+  --sans:'DM Sans',system-ui,sans-serif;
+  --mono:'Space Mono',ui-monospace,monospace;
+  --spring:cubic-bezier(.34,1.56,.64,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:#EBDFD6;color:var(--ink);font:400 16px/1.6 var(--sans);overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:60;opacity:.22;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .3 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E")}
+.page{max-width:920px;margin:0 auto;background:var(--cream);min-height:100vh;box-shadow:0 0 60px rgba(90,65,45,.14)}
+@media(min-width:960px){.page{margin:28px auto;border-radius:22px}}
+header{position:sticky;top:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:8px;
+  padding:10px 16px;background:rgba(247,243,236,.93);border-bottom:1px solid var(--line);border-radius:inherit}
+.brand{font-size:13px;letter-spacing:.14em;font-weight:500;white-space:nowrap}
+nav{display:flex;gap:16px;font-size:13px}
+nav a{color:var(--soft);text-decoration:none}
+nav a:hover{color:var(--ink);text-decoration:underline}
+@media(max-width:640px){nav{display:none}}
+button{font:500 14px var(--sans);color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:8px;
+  padding:10px 16px;min-height:42px;cursor:pointer;transition:transform .25s var(--spring),background .2s,box-shadow .2s}
+button:hover{background:#fff;box-shadow:0 4px 12px rgba(90,65,45,.12);transform:translateY(-1px)}
+button:active{transform:scale(.96)}
+button.primary{background:var(--ink);border-color:var(--ink);color:var(--cream)}
+button[aria-pressed="true"],button[aria-selected="true"]{background:var(--sage);border-color:var(--deep-sage)}
+:focus-visible{outline:2px solid var(--deep-rose);outline-offset:3px}
+main{padding:0 18px 40px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.15}
+.hero{text-align:center;padding:52px 0 26px}
+.hero h1{font-size:clamp(40px,9vw,72px)}
+.hero h1 em{display:block;font-weight:500}
+.hero .from{font:italic 500 clamp(20px,4vw,26px) var(--serif);margin-top:12px}
+.hero .route{font-size:13px;color:var(--soft);margin-top:12px}
+section{padding-top:64px;scroll-margin-top:50px}
+.title{text-align:center;margin-bottom:26px}
+.title h2{font-size:clamp(31px,6vw,42px)}
+.title p{color:var(--soft);font-size:14px;max-width:520px;margin:6px auto 0}
+
+/* scrapbook cards */
+.board{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px;position:relative}
+@media(max-width:620px){.board{grid-template-columns:1fr}}
+.card{position:relative;background:var(--card);padding:12px;box-shadow:0 8px 24px rgba(90,65,45,.13);border:1px solid rgba(168,138,85,.22);
+  rotate:var(--r,0deg);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));
+  transition:transform .35s ease,translate .8s var(--spring),scale .8s var(--spring),rotate .8s var(--spring),opacity .6s,box-shadow .3s}
+.card:hover{box-shadow:0 16px 34px rgba(90,65,45,.18)}
+.inner{border:1px solid var(--line);padding:30px 20px;text-align:center;height:100%;position:relative;overflow:hidden}
+.sage .inner{background:var(--sage)}.rose .inner{background:var(--rose)}.sand .inner{background:var(--sand)}
+.js .reveal{opacity:0;translate:0 38px;scale:.95;rotate:calc(var(--r,0deg) - 4deg)}
+.js .reveal.in{opacity:1;translate:0 0;scale:1;rotate:var(--r,0deg)}
+.tape::before{content:"";position:absolute;width:96px;height:26px;top:-13px;left:50%;margin-left:-48px;z-index:2;rotate:-3deg;
+  background:repeating-linear-gradient(90deg,rgba(214,195,160,.62) 0 6px,rgba(226,210,180,.62) 6px 12px)}
+.pin::before{content:"";position:absolute;width:17px;height:17px;top:-7px;left:50%;margin-left:-8px;z-index:2;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#F4E2B4,var(--brass) 62%,#6F5830);box-shadow:0 3px 5px rgba(60,40,20,.35)}
+.card h3{font-size:31px}
+.card p{font-size:14px;margin-top:10px}
+.quote{font:italic 500 26px/1.3 var(--serif)!important}
+.sprig{position:absolute;width:64px;height:110px;color:var(--brass);opacity:.55;pointer-events:none}
+.sprig.tr{top:4px;right:2px;rotate:22deg}.sprig.bl{bottom:2px;left:2px;rotate:-24deg}
+.stack{display:flex;flex-direction:column;gap:9px;margin-top:16px;align-items:center}
+
+/* countdown */
+.clock{display:flex;justify-content:center;gap:8px;margin:18px 0 16px}
+.unit{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.digits{display:flex;font:700 29px/1.3 var(--mono)}
+.digit{position:relative;display:block;width:.64em;height:1.3em;overflow:hidden}
+.digit span{position:absolute;inset:0;text-align:center}
+.digit .enter{animation:enter .45s var(--spring)}
+.digit .leave{animation:leave .45s ease forwards}
+@keyframes enter{from{translate:0 100%}}
+@keyframes leave{to{translate:0 -100%;opacity:0}}
+.unit small{font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.1em}
+
+/* mood switcher */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-bottom:26px}
+#mood{max-width:560px;margin:0 auto}
+#mood .inner{min-height:320px;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:40px 30px}
+#mood h3{font-size:36px;font-style:italic}
+#mood p{font-size:15px;max-width:420px}
+#mood .tag{font:12px var(--mono);color:var(--soft);margin-top:18px}
+.peel{animation:peel .65s var(--spring)}
+@keyframes peel{from{opacity:0;translate:40px -18px;rotate:7deg;scale:1.05}}
+.arrows{display:flex;justify-content:center;gap:10px;margin-top:18px}
+
+.dua{max-width:640px;margin:0 auto}
+.dua .inner{padding:44px 26px 34px;background:var(--sand)}
+.dua .sprig{width:42px;height:74px;opacity:.4}
+.dua blockquote{font:italic 500 clamp(23px,4.6vw,31px)/1.45 var(--serif);max-width:520px;margin:12px auto}
+.milestones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:520px){.milestones{grid-template-columns:1fr}}
+.milestones button{text-align:left;height:100%}
+.reply{text-align:center;font:italic 500 21px/1.4 var(--serif);min-height:64px;margin:16px 0 8px}
+#tod{max-width:520px;margin:0 auto}
+#tod .inner{min-height:230px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#tod .quote{margin:14px 0}
+.share{font-size:12px;color:var(--soft);max-width:520px;margin:12px auto 0}
+/* games */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;box-shadow:0 8px 24px rgba(90,65,45,.1)}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;margin-bottom:10px}
+.hud b{display:block;font:700 21px var(--mono)}
+.hud span{font-size:11px;color:var(--soft);text-transform:uppercase;letter-spacing:.08em}
+.stage{position:relative}
+canvas#game{display:block;width:100%;height:440px;border-radius:10px;border:1px solid var(--line);touch-action:manipulation;cursor:pointer;
+  background:linear-gradient(#DCE4DC,#F7F3EC 55%,#EED8D3)}
+.overlay{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:22px;background:rgba(252,250,245,.88);border-radius:10px;overflow:auto}
+.overlay[hidden]{display:none}
+.overlay h3{font-size:30px}
+.overlay p{font-size:14px;max-width:420px}
+.row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.collected{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px;font-size:12px}
+.collected span{border:1px solid var(--line);border-radius:99px;padding:3px 10px;background:var(--sand)}
+.collected span.got{background:var(--rose);border-color:var(--deep-rose)}
+.blessing{margin-top:16px;padding:20px;background:var(--rose);border:1px dashed var(--deep-rose);text-align:center;font:italic 500 22px/1.4 var(--serif);animation:peel .7s var(--spring)}
+.blessing[hidden]{display:none}
+
+/* quiz */
+.meter{height:10px;border-radius:99px;background:var(--sand);border:1px solid var(--line);overflow:hidden;margin:8px 0 18px}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#B9CBB9,#D9A49C,#D8BC7C);transition:width .8s var(--spring)}
+.meta{display:flex;justify-content:space-between;font:12px var(--mono);color:var(--soft)}
+#quizBody h3{font-size:27px;margin-bottom:14px;text-align:center}
+.option{display:block;width:100%;text-align:left;margin-bottom:9px;font-weight:400}
+.option:disabled{cursor:default;opacity:.55;transform:none;box-shadow:none}
+.option.chosen{opacity:1;background:var(--sage);border-color:var(--deep-sage);font-weight:700}
+.feedback{text-align:center;font:italic 500 21px/1.4 var(--serif);margin:14px 0;min-height:30px}
+.center{text-align:center}
+
+/* fortune */
+#fortune{max-width:420px;margin:0 auto 20px}
+#fortune .inner{min-height:290px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+#fortune .quote{margin:14px 0}
+.flip{animation:flip .7s var(--spring)}
+@keyframes flip{from{transform:perspective(900px) rotateY(-90deg);opacity:0}}
+
+/* notes */
+form{max-width:560px;margin:0 auto 30px}
+label{font-size:13px;color:var(--soft)}
+input,textarea{width:100%;font:400 16px var(--sans);color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:4px 0 10px}
+textarea{resize:vertical;min-height:86px}
+.moods{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
+.moods button{padding:5px 12px;min-height:36px;font-size:13px}
+.notes{columns:2 250px;column-gap:20px}
+.note{break-inside:avoid;margin-bottom:26px;display:inline-block;width:100%}
+.note .inner{padding:24px 16px 14px;text-align:left}
+.note .body{font:500 20px/1.35 var(--serif);white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 10px}
+.note .who{font:11px var(--mono);color:var(--soft)}
+.note .row{justify-content:flex-start;margin-top:8px}
+.note .row button{min-height:34px;padding:4px 12px;font-size:12px}
+footer{text-align:center;padding:34px 18px 44px;border-top:1px solid var(--line);font:italic 500 21px var(--serif)}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:70}
+#toast{position:fixed;left:50%;bottom:22px;translate:-50% 140px;visibility:hidden;z-index:80;background:var(--ink);color:var(--cream);padding:11px 18px;border-radius:99px;font-size:14px;width:max-content;max-width:90vw;text-align:center;transition:translate .5s var(--spring),visibility .5s}
+#toast.show{translate:-50% 0;visibility:visible}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js .reveal{opacity:1;translate:0 0;scale:1;rotate:var(--r,0deg)}
+  .card{transform:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="sprig" viewBox="0 0 60 110" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round">
+    <path d="M30 108C28 78 34 45 30 6"/>
+    <path d="M30 88C18 86 11 77 9 68c11 1 19 8 21 20zM31 70c12-2 19-11 21-21-11 2-19 9-21 21zM31 50C19 47 13 39 12 30c11 2 17 9 19 20zM31 33c10-3 15-10 16-19-9 2-15 9-16 19z"/>
+    <path d="M30 6c-4 4-4 9 0 13 4-4 4-9 0-13z"/>
+  </symbol>
+</svg>
+
+<div class="page">
+<header>
+  <div class="brand">SABBIR × JYOTI · 2027</div>
+  <nav aria-label="Sections"><a href="#scrapbook">Scrapbook</a><a href="#close">Closeness</a><a href="#games">Games</a><a href="#draw">Fortune</a><a href="#board">Notes</a></nav>
+  <button id="soundBtn" aria-pressed="false">♪ Sound off</button>
+</header>
+
+<main>
+  <div class="hero">
+    <h1 id="heroTitle"><em>Happy New Year 2027,</em> Jyoti Api</h1>
+    <p class="from">with warmest wishes from Sabbir</p>
+    <p class="route">Dinajpur to Khulna · Talking since December 20</p>
+    <p class="share">💌 Heads up, Api: your notes, Truth or Dare picks and answers, quiz results, closeness milestones and unlocked blessing are emailed to Sabbir’s wish inbox.</p>
+  </div>
+
+  <div class="board">
+    <article class="card sage tape reveal tilt" style="--r:-2.2deg">
+      <div class="inner">
+        <svg class="sprig tr"><use href="#sprig"/></svg><svg class="sprig bl"><use href="#sprig"/></svg>
+        <h3>Dinajpur<br><em>to</em><br>Khulna</h3>
+        <svg viewBox="0 0 220 50" width="100%" height="50" aria-hidden="true">
+          <path d="M14 38Q110-16 206 38" fill="none" stroke="#56695A" stroke-width="1.4" stroke-dasharray="3 6"/>
+          <circle cx="14" cy="38" r="4" fill="#56695A"/><circle cx="206" cy="38" r="4" fill="#9B5F58"/>
+        </svg>
+        <p>Talking since December 20. Eleven days by New Year’s Eve, and just the beginning of a lovely connection across the miles.</p>
+      </div>
+    </article>
+
+    <article class="card pin reveal tilt" style="--r:1.6deg">
+      <div class="inner">
+        <h3 id="countTitle">Counting down to 2027</h3>
+        <div class="clock" id="clock" role="timer" aria-label="Time left until 2027 in Dhaka"></div>
+        <p id="countNote">Midnight, Bangladesh time</p>
+        <div class="stack"><button id="previewBtn">✧ Preview 2027 Midnight ✧</button></div>
+      </div>
+    </article>
+
+    <article class="card rose pin reveal tilt" style="--r:1.2deg">
+      <div class="inner">
+        <svg class="sprig tr"><use href="#sprig"/></svg>
+        <p class="quote">“Every new friendship is a quiet doorway into a whole new world.”</p>
+        <p>Here’s to 2027, new conversations, and many more shared moments ahead.</p>
+      </div>
+    </article>
+
+    <article class="card tape reveal tilt" style="--r:-1.4deg">
+      <div class="inner">
+        <h3>A note for<br>Jyoti Api</h3>
+        <p>Api, you’re about two and a half years my senior, and somehow, since we started talking on December 20, also my friend. I don’t have old photos or long stories to show you yet. So I made you a little corner of the internet instead, with room for the stories still to come. Happy New Year. ✦</p>
+        <p><em>— Sabbir, from Dinajpur</em></p>
+      </div>
+    </article>
+  </div>
+
+  <section id="dua">
+    <div class="title"><h2>A Dua for You</h2></div>
+    <article class="card dua tape reveal tilt" style="--r:-.8deg">
+      <div class="inner">
+        <svg class="sprig tr"><use href="#sprig"/></svg><svg class="sprig bl"><use href="#sprig"/></svg>
+        <span class="meta" style="justify-content:center">FOR JYOTI API · 2027</span>
+        <blockquote>“May Allah replace your worries with peace, your hardships with ease, your sadness with happiness, and your silent duas with answers more beautiful than you ever imagined.”</blockquote>
+        <p>Ameen. 🤲</p>
+      </div>
+    </article>
+  </section>
+
+  <section id="scrapbook">
+    <div class="title"><h2>The Mood Scrapbook</h2><p>Flip through four little pages. Tap a label or use the arrows.</p></div>
+    <div class="tabs" id="tabs" role="tablist" aria-label="Mood cards"></div>
+    <article class="card tape tilt" id="mood" role="tabpanel" style="--r:-1deg"><div class="inner" id="moodBody" aria-live="polite"></div></article>
+    <div class="arrows"><button id="prevMood" aria-label="Previous card">←</button><button id="nextMood" aria-label="Next card">→</button></div>
+  </section>
+
+  <section id="close">
+    <div class="title"><h2>How Close Are We Getting?</h2><p>Our closeness meter, counting from December 20. Tap each milestone. Science was not consulted. Sabbir hears which milestones you reach.</p></div>
+    <div class="panel reveal" style="max-width:600px;margin:0 auto">
+      <div class="meta"><span>Dinajpur ↔ Khulna</span><span id="closeScore">Closeness 0%</span></div>
+      <div class="meter" id="closeBar" role="progressbar" aria-label="Closeness meter" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="closeMeter"></i></div>
+      <div class="milestones" id="milestones"></div>
+      <p class="reply" id="closeReply" aria-live="polite">Four little milestones are waiting.</p>
+      <div class="center"><button id="closeReset">Start over</button></div>
+    </div>
+  </section>
+
+  <section id="truth">
+    <div class="title"><h2>Rapid-Fire Getting Close</h2><p>Truth or Dare, the gentle edition. Passing is always allowed. Your pick, the prompt and anything you type are emailed to Sabbir.</p></div>
+    <article class="card pin reveal tilt" id="tod" style="--r:.8deg"><div class="inner" aria-live="polite">
+      <span class="meta" id="todKind">PICK ONE, API</span>
+      <p class="quote" id="todText">Truth or dare?</p>
+      <span class="meta" id="todCount">0 completed</span>
+    </div></article>
+    <div style="max-width:520px;margin:18px auto 0"><label for="todAnswer">Your answer (optional)</label><input id="todAnswer" maxlength="300" placeholder="Type here, then press Done" disabled></div>
+    <div class="row" style="margin-top:8px"><button class="primary" data-tod="truth">Truth</button><button class="primary" data-tod="dare">Dare</button><button id="todDone" disabled>Done ✓</button></div>
+  </section>
+
+  <section id="games">
+    <div class="title"><h2>Catch the 2027 Wishes & Charms</h2><p>Tap the floating charms. Quick catches build a combo, a tap on empty air breaks it. Catch 12 to unlock a blessing. Keyboard: focus the board and press Space.</p></div>
+    <div class="panel reveal">
+      <div class="hud">
+        <div><b id="score">0</b><span>Score</span></div><div><b id="combo">×1</b><span>Combo</span></div>
+        <div><b id="time">25</b><span>Seconds</span></div><div><b id="best">0</b><span>Best</span></div>
+      </div>
+      <div class="stage">
+        <canvas id="game" tabindex="0" aria-label="Charm catching game board"></canvas>
+        <div class="overlay" id="gameOverlay">
+          <h3 id="overTitle">Ready, Api?</h3>
+          <p id="overText">Starlight, coffee breaks, roadtrips and more are drifting your way.</p>
+          <div class="row"><button class="primary" data-mode="timed">Play 25 seconds</button><button data-mode="relax">Relax mode</button></div>
+        </div>
+      </div>
+      <div class="row" style="margin-top:10px"><button id="stopBtn" hidden>Finish round</button></div>
+      <div class="collected" id="collected"></div>
+      <div class="blessing" id="blessing" hidden></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="title"><h2>New Friendship & 2027 Vibe Quiz</h2><p>Five questions. No wrong people, only funnier answers. Sabbir gets your result when you finish.</p></div>
+    <div class="panel reveal" style="max-width:600px;margin:0 auto">
+      <div class="meta"><span id="qStep"></span><span id="qScore"></span></div>
+      <div class="meter" role="progressbar" aria-label="Vibe meter" aria-valuemin="0" aria-valuemax="100"><i id="meter"></i></div>
+      <div id="quizBody"></div>
+    </div>
+  </section>
+
+  <section id="draw">
+    <div class="title"><h2>Draw a 2027 Mood</h2><p>One card at a time: a little fortune or something to talk about.</p></div>
+    <article class="card pin tilt" id="fortune" style="--r:1deg"><div class="inner" aria-live="polite">
+      <svg class="sprig tr"><use href="#sprig"/></svg>
+      <span class="meta" id="fKind">YOUR CARD IS WAITING</span>
+      <p class="quote" id="fText">What might 2027 be holding for you?</p>
+      <span class="meta" id="fCount">✦</span>
+    </div></article>
+    <div class="center"><button class="primary" id="drawBtn">✧ Draw a Fortune</button></div>
+  </section>
+
+  <section id="board">
+    <div class="title"><h2>Leave a Note for 2027</h2><p>Pinning a note emails it to Sabbir and saves a copy in this browser. Removing it here does not unsend the email.</p></div>
+    <form id="noteForm">
+      <label for="noteName">Signed</label>
+      <input id="noteName" maxlength="30" value="Jyoti Api">
+      <label for="noteText">Your note</label>
+      <textarea id="noteText" maxlength="280" required placeholder="A wish, a plan, a complaint about Sabbir…"></textarea>
+      <div class="moods" id="moodChips" role="group" aria-label="Choose a mood"></div>
+      <button class="primary" type="submit">📌 Pin my note</button>
+    </form>
+    <div class="notes" id="notes"></div>
+  </section>
+</main>
+<footer>From Dinajpur to Khulna, with respect, warmth and a little mischief.<br>— Sabbir ✦</footer>
+</div>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+
+<script>
+document.documentElement.classList.add('js');
+const $ = s => document.querySelector(s);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const rand = (a, b) => a + Math.random() * (b - a);
+const store = {
+  get(k, d) { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch { return false; } }
+};
+let toastTimer;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+/* ---------- Formspree reporting (direct + reliable) ---------- */
+const FORMSPREE = 'https://formspree.io/f/mvkrywvr';
+try { localStorage.removeItem('ny27-activity'); } catch {}
+let outbox = store.get('ny27-outbox', []);
+if (!Array.isArray(outbox)) outbox = [];
+const sending = new Map();
+const dhakaTime = () => new Date().toLocaleString('en-GB', { timeZone: 'Asia/Dhaka', dateStyle: 'medium', timeStyle: 'medium' }) + ' (Asia/Dhaka)';
+
+async function postPayload(data) {
+  try {
+    const res = await fetch(FORMSPREE, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify(data)
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
+function deliver(item) {
+  if (sending.has(item.id)) return sending.get(item.id);
+  const job = (async () => {
+    const ok = await postPayload(item.data);
+    if (ok) {
+      outbox = outbox.filter(x => x.id !== item.id);
+      store.set('ny27-outbox', outbox);
+    }
+    sending.delete(item.id);
+    return ok;
+  })();
+  sending.set(item.id, job);
+  return job;
+}
+
+function sendToFormspree(eventType, summary, details) {
+  const id = Date.now() + '-' + Math.random().toString(36).slice(2, 8);
+  const data = {
+    _subject: `Jyoti Api · ${summary}`.slice(0, 150),
+    event_type: eventType,
+    summary,
+    details,
+    recipient: 'Jyoti Api',
+    sender: 'Sabbir',
+    talking_since: 'December 20',
+    dhaka_time: dhakaTime(),
+    timestamp: new Date().toISOString()
+  };
+  const item = { id, data };
+  outbox = [...outbox, item].slice(-25);
+  store.set('ny27-outbox', outbox);
+  return deliver(item);
+}
+
+function logActivity(line) {
+  return sendToFormspree('activity_update', line.slice(0, 120), line);
+}
+
+const retryUnsent = () => { outbox.slice().forEach(deliver); };
+addEventListener('online', retryUnsent);
+retryUnsent();
+
+/* ---------- sound (Web Audio, off until asked) ---------- */
+let audio = null, soundOn = false;
+function tone(freq, delay = 0, dur = .5, type = 'sine', vol = .08) {
+  if (!soundOn || !audio) return;
+  const t = audio.currentTime + delay, o = audio.createOscillator(), g = audio.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  g.gain.setValueAtTime(.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + .012);
+  g.gain.exponentialRampToValueAtTime(.0001, t + dur);
+  o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dur + .02);
+}
+const chime = () => [659, 988, 1319].forEach((f, i) => tone(f, i * .09, .9));
+const pop = step => tone(420 + step * 70, 0, .16, 'triangle', .12);
+const sparkle = () => [523, 659, 784, 1047, 1319, 1568, 2093].forEach((f, i) => tone(f, i * .08, .8, 'sine', .06));
+$('#soundBtn').onclick = e => {
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC) return toast('Sound isn’t available in this browser.');
+  soundOn = !soundOn;
+  if (soundOn) { audio = audio || new AC(); audio.resume(); chime(); }
+  e.currentTarget.setAttribute('aria-pressed', soundOn);
+  e.currentTarget.textContent = soundOn ? '♪ Sound on' : '♪ Sound off';
+};
+
+/* ---------- confetti, paper stars, sparkles ---------- */
+const fx = $('#fx'), fc = fx.getContext('2d');
+let bits = [], fxRunning = false, fxLast = 0;
+const colors = ['#E5B8B0', '#B9CBB9', '#D8BC7C', '#C9B7D6', '#A88A55', '#F2D9A8'];
+function sizeFx() {
+  const d = Math.min(devicePixelRatio || 1, 2);
+  fx.width = innerWidth * d; fx.height = innerHeight * d; fc.setTransform(d, 0, 0, d, 0, 0);
+}
+addEventListener('resize', sizeFx); sizeFx();
+function star(c, x, y, r, points = 5, inner = .45) {
+  c.beginPath();
+  for (let i = 0; i < points * 2; i++) {
+    const a = i * Math.PI / points - Math.PI / 2, q = i % 2 ? r * inner : r;
+    c[i ? 'lineTo' : 'moveTo'](x + Math.cos(a) * q, y + Math.sin(a) * q);
+  }
+  c.closePath(); c.fill();
+}
+function add(kind, x, y, vx, vy, life) {
+  bits.push({ kind, x, y, vx, vy, life, max: life, a: rand(0, 6), spin: rand(-4, 4), size: rand(4, 10), color: colors[Math.random() * colors.length | 0] });
+}
+function burst(x, y, n = 30) {
+  if (calm.matches) return;
+  for (let i = 0; i < n; i++) {
+    const a = rand(0, Math.PI * 2), v = rand(60, 260);
+    add(i % 3 ? 'confetti' : 'spark', x, y, Math.cos(a) * v, Math.sin(a) * v - 90, rand(.8, 1.7));
+  }
+  startFx();
+}
+function startFx() { if (!fxRunning) { fxRunning = true; fxLast = performance.now(); requestAnimationFrame(drawFx); } }
+function drawFx(now) {
+  const dt = Math.min((now - fxLast) / 1000, .05); fxLast = now;
+  fc.clearRect(0, 0, innerWidth, innerHeight);
+  bits = bits.filter(p => (p.life -= dt) > 0);
+  for (const p of bits) {
+    if (p.kind !== 'paper') p.vy += 130 * dt;
+    p.vx *= .99; p.x += (p.vx + Math.sin(p.a) * 18) * dt; p.y += p.vy * dt; p.a += p.spin * dt;
+    fc.save(); fc.globalAlpha = Math.min(1, p.life); fc.translate(p.x, p.y); fc.rotate(p.a); fc.fillStyle = p.color;
+    if (p.kind === 'confetti') fc.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2 + 1);
+    else if (p.kind === 'paper') star(fc, 0, 0, p.size * 1.4);
+    else star(fc, 0, 0, p.size, 4, .18);
+    fc.restore();
+  }
+  if (bits.length) requestAnimationFrame(drawFx); else { fxRunning = false; fc.clearRect(0, 0, innerWidth, innerHeight); }
+}
+function celebrate() {
+  sparkle();
+  toast('✦ Happy New Year 2027, Jyoti Api! ✦');
+  if (calm.matches) return;
+  for (let i = 0; i < 150; i++) add('confetti', rand(0, innerWidth), rand(-innerHeight * .7, 0), rand(-30, 30), rand(30, 130), rand(3.5, 6.5));
+  for (let i = 0; i < 24; i++) add('paper', rand(0, innerWidth), innerHeight + rand(0, 200), rand(-15, 15), rand(-180, -80), rand(4, 7));
+  [0, 500, 1000].forEach(d => setTimeout(() => burst(rand(.15, .85) * innerWidth, rand(.2, .6) * innerHeight, 36), d));
+  startFx();
+}
+
+/* ---------- countdown: 1 Jan 2027 00:00 Asia/Dhaka (UTC+6) ---------- */
+const MIDNIGHT = Date.UTC(2026, 11, 31, 18, 0, 0);
+const units = ['days', 'hours', 'mins', 'secs'].map(label => {
+  const u = el('div', 'unit'), digits = el('div', 'digits'); digits.setAttribute('aria-hidden', 'true');
+  const word = el('small', '', label); u.append(digits, word); $('#clock').append(u);
+  return { digits, value: '' };
+});
+function roll(unit, value) {
+  const s = String(value).padStart(2, '0');
+  if (s === unit.value) return;
+  const first = unit.value.length !== s.length;
+  if (first) unit.digits.replaceChildren(...[...s].map(() => el('span', 'digit')));
+  [...s].forEach((ch, i) => {
+    if (!first && unit.value[i] === ch) return;
+    const box = unit.digits.children[i], old = box.lastElementChild;
+    const next = el('span', first ? '' : 'enter', ch);
+    if (old && !calm.matches) { old.className = 'leave'; box.replaceChildren(old, next); }
+    else box.replaceChildren(next);
+  });
+  unit.value = s;
+}
+let arrived = false;
+function tick() {
+  const left = Math.max(0, MIDNIGHT - Date.now()), s = Math.ceil(left / 1000);
+  const parts = [s / 86400 | 0, (s / 3600 | 0) % 24, (s / 60 | 0) % 60, s % 60];
+  parts.forEach((v, i) => roll(units[i], v));
+  $('#clock').setAttribute('aria-label', left ? `${parts[0]} days, ${parts[1]} hours and ${parts[2]} minutes until 2027` : '2027 has arrived');
+  if (!left && !arrived) {
+    arrived = true;
+    $('#countTitle').textContent = '2027 is here!';
+    $('#countNote').textContent = 'May it be gentle and bright, Api.';
+    $('#previewBtn').textContent = '✧ Celebrate again ✧';
+    celebrate();
+  }
+  if (left) setTimeout(tick, (left % 1000 || 1000) + 10);
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !arrived && Date.now() >= MIDNIGHT) tick(); });
+tick();
+$('#previewBtn').onclick = celebrate;
+
+/* ---------- mood scrapbook ---------- */
+const moods = [
+  ['Since December 20', 'rose', 'Brand new, still in the wrapper', 'No old photos, no “remember when”. Just conversations that began on December 20, about 11 days before 2027, and the fun of not knowing what comes next.', 'page one of many'],
+  ['Dinajpur ↔ Khulna', 'sage', 'Far on the map, near in the chat', 'One of us up north, one down by the Rupsha. A long road in between, and a good message crosses it in a second.', 'north ✦ south-west'],
+  ['Senior Wisdom & Friendly Banter', 'sand', 'Yes, Api. Of course, Api.', 'You bring about two and a half extra years of wisdom. I bring respectful listening… and the occasional very brave comeback.', 'terms and conditions apply'],
+  ['2027 Hopes', '', 'Small, good things', 'Good health, calm days, wins worth celebrating, and a friendship that grows at its own easy pace.', 'saved for the new year']
+];
+let current = 0;
+function showMood(i, quiet) {
+  current = (i + moods.length) % moods.length;
+  const [, tone_, title, text, tag] = moods[current], card = $('#mood'), body = $('#moodBody');
+  card.classList.remove('rose', 'sage', 'sand', 'peel'); if (tone_) card.classList.add(tone_);
+  body.replaceChildren(el('h3', '', title), el('p', '', text), el('span', 'tag', `${tag} · ${current + 1}/4`));
+  const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('class', 'sprig bl');
+  s.innerHTML = '<use href="#sprig"/>'; body.append(s);
+  [...$('#tabs').children].forEach((b, n) => { b.setAttribute('aria-selected', n === current); b.tabIndex = n === current ? 0 : -1; });
+  if (!quiet) { void card.offsetWidth; card.classList.add('peel'); pop(current); }
+}
+moods.forEach((m, i) => { const b = el('button', '', m[0]); b.setAttribute('role', 'tab'); b.onclick = () => showMood(i); $('#tabs').append(b); });
+$('#tabs').onkeydown = e => {
+  const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (step) { e.preventDefault(); showMood(current + step); $('#tabs').children[current].focus(); }
+};
+$('#prevMood').onclick = () => showMood(current - 1);
+$('#nextMood').onclick = () => showMood(current + 1);
+showMood(0, true);
+
+/* ---------- closeness meter ---------- */
+const milestones = [
+  ['💬 First Easy Chat', 'December 20: one “hello” and somehow the conversation knew where to go. No map needed.'],
+  ['🫶 Zero Awkwardness Unlocked', 'The awkward silence packed its bags and left. It was not missed.'],
+  ['📜 Senior Wisdom + Junior Banter', 'Api brings the wisdom, Sabbir brings the commentary. A balanced ecosystem.'],
+  ['🌸 From Strangers to “Api” Mode', 'Before December 20, strangers. Now “Api” comes with respect, warmth and only a little mischief.']
+];
+let reached = new Set();
+function setClose() {
+  const pct = reached.size * 25;
+  $('#closeMeter').style.width = pct + '%'; $('#closeBar').setAttribute('aria-valuenow', pct);
+  $('#closeScore').textContent = `Closeness ${pct}%`;
+}
+const stones = milestones.map(([label, line], i) => {
+  const b = el('button', '', label); b.setAttribute('aria-pressed', 'false');
+  b.onclick = () => {
+    const fresh = !reached.has(i);
+    reached.add(i); b.setAttribute('aria-pressed', 'true'); setClose(); pop(reached.size + 2);
+    $('#closeReply').textContent = line;
+    if (!fresh) return;
+    const pctNow = reached.size * 25;
+    const isFull = reached.size === 4;
+    sendToFormspree(
+      'closeness_milestone',
+      `Closeness milestone: ${label} (${pctNow}%)`,
+      `Milestone: ${label}\nCloseness meter: ${pctNow}%\nLine: ${line}${isFull ? '\nStatus: Meter reached 100%!' : ''}`
+    );
+    const r = b.getBoundingClientRect(); burst(r.left + r.width / 2, r.top, 18);
+    if (isFull) {
+      $('#closeReply').textContent = `${line} Meter full: surprisingly close, in the nicest way.`;
+      sparkle(); burst(innerWidth / 2, innerHeight / 2, 80);
+    }
+  };
+  $('#milestones').append(b); return b;
+});
+$('#closeReset').onclick = () => {
+  reached = new Set(); stones.forEach(b => b.setAttribute('aria-pressed', 'false')); setClose();
+  $('#closeReply').textContent = 'Four little milestones are waiting.';
+};
+
+/* ---------- truth or dare ---------- */
+const tod = {
+  truth: [
+    'What was your honest first impression of this Dinajpur junior?',
+    'Which piece of senior advice do you give others but rarely follow?',
+    'What is something about Khulna you would proudly show a friend?',
+    'What always makes a conversation feel easy to you?',
+    'What did 2026 teach you that you want to keep?',
+    'What is a tiny thing that can instantly fix your mood?',
+    'Which food would you defend against all Dinajpur competition?',
+    'What is one thing you hope 2027 brings you?'
+  ],
+  dare: [
+    'Give Sabbir one piece of senior advice in your most serious voice.',
+    'Send a photo of today’s Khulna sky and ask for Dinajpur’s.',
+    'Describe our friendship since December 20 using only three emojis.',
+    'Recommend one song and say why in a single line.',
+    'Give your junior friend a harmless, funny nickname.',
+    'Type your best “as your senior, I must say…” speech in two lines.',
+    'Name one dish Sabbir must try if he ever visits Khulna.',
+    'Share one 2027 goal, then ask Sabbir for his.'
+  ]
+};
+const piles = { truth: [], dare: [] };
+let done = 0, todNow = null;
+document.querySelectorAll('[data-tod]').forEach(b => b.onclick = () => {
+  const kind = b.dataset.tod, card = $('#tod');
+  if (!piles[kind].length) piles[kind] = [...tod[kind]].sort(() => Math.random() - .5);
+  $('#todText').textContent = piles[kind].pop();
+  $('#todKind').textContent = kind === 'truth' ? 'TRUTH' : 'DARE';
+  card.classList.remove('rose', 'sage', 'flip'); void card.offsetWidth; card.classList.add(kind === 'truth' ? 'sage' : 'rose', 'flip');
+  todNow = { kind: kind === 'truth' ? 'Truth' : 'Dare', prompt: $('#todText').textContent };
+  $('#todAnswer').value = ''; $('#todAnswer').disabled = false;
+  sendToFormspree(
+    'truth_or_dare_picked',
+    `Picked ${todNow.kind}`,
+    `Choice: ${todNow.kind}\nPrompt: ${todNow.prompt}`
+  );
+  $('#todDone').disabled = false; chime();
+});
+$('#todAnswer').onkeydown = e => { if (e.key === 'Enter' && !$('#todDone').disabled) $('#todDone').click(); };
+$('#todDone').onclick = async e => {
+  e.currentTarget.disabled = true; done++;
+  const answer = $('#todAnswer').value.trim(); $('#todAnswer').disabled = true;
+  const currentPick = todNow || { kind: 'Truth or Dare', prompt: $('#todText').textContent };
+  $('#todCount').textContent = `${done} completed`;
+  const r = $('#tod').getBoundingClientRect(); burst(r.left + r.width / 2, r.top + r.height / 2, 60);
+  sparkle();
+  const ok = await sendToFormspree(
+    'truth_or_dare_done',
+    `Completed ${currentPick.kind} (#${done})`,
+    `Choice: ${currentPick.kind}\nPrompt: ${currentPick.prompt}\nHer answer: ${answer || '(nothing typed)'}\nCompleted count: ${done}`
+  );
+  toast(ok ? '✦ Sent to Sabbir & closer already. Pick another! ✦' : '✦ Closer already. Pick another! ✦');
+};
+
+/* ---------- game 1: charms ---------- */
+const charms = [['✨', 'Starlight', '#F6E7B8'], ['☕', 'Coffee Break', '#E3CDBA'], ['🚗', 'Roadtrip', '#CFE0D2'], ['😄', 'Good Laughs', '#F2D0CA'], ['📜', 'Senior Advice', '#DDD3E6'], ['🧭', 'New Adventures', '#C9DCE0']];
+const cv = $('#game'), gc = cv.getContext('2d');
+let W = 0, H = 0, items = [], floats = [], mode = null, score = 0, combo = 0, lastHit = -99, clock = 0, left = 25, spawnIn = 0, caught = 0, got = new Set(), frame = 0, prev = 0, unlocked = false, best = store.get('ny27-best', 0);
+function sizeGame() {
+  const d = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight;
+  cv.width = W * d; cv.height = H * d; gc.setTransform(d, 0, 0, d, 0, 0);
+  if (!mode) drawGame();
+}
+function spawn(y = H + 40) {
+  const type = Math.random() * charms.length | 0, r = 33;
+  items.push({ type, r, x: rand(r + 8, W - r - 8), y, vy: rand(42, 78) * (calm.matches ? .6 : 1), phase: rand(0, 6) });
+}
+function hud() {
+  $('#score').textContent = score; $('#combo').textContent = '×' + Math.max(1, Math.min(combo, 5));
+  $('#time').textContent = mode === 'relax' ? '∞' : Math.ceil(left); $('#best').textContent = best;
+  $('#collected').replaceChildren(...charms.map((c, i) => el('span', got.has(i) ? 'got' : '', `${c[0]} ${c[1]}`)));
+}
+function drawGame() {
+  gc.clearRect(0, 0, W, H); gc.textAlign = 'center'; gc.textBaseline = 'middle';
+  for (const p of items) {
+    gc.fillStyle = charms[p.type][2]; gc.strokeStyle = '#A88A55'; gc.lineWidth = 1;
+    gc.beginPath(); gc.arc(p.x, p.y, p.r, 0, 7); gc.fill(); gc.stroke();
+    gc.fillStyle = '#2F2A26'; gc.font = '26px serif'; gc.fillText(charms[p.type][0], p.x, p.y - 5);
+    gc.font = '500 9px DM Sans, sans-serif'; gc.fillText(charms[p.type][1], p.x, p.y + 20, p.r * 1.8);
+  }
+  for (const f of floats) { gc.globalAlpha = Math.max(0, f.life); gc.fillStyle = '#7A433D'; gc.font = '700 15px Space Mono, monospace'; gc.fillText(f.text, f.x, f.y); }
+  gc.globalAlpha = 1;
+}
+function loop(now) {
+  const dt = Math.min((now - prev) / 1000, .05); prev = now; clock += dt;
+  if (mode === 'timed') left = Math.max(0, left - dt);
+  if ((spawnIn -= dt) <= 0 && items.length < (mode === 'relax' ? 6 : 9)) { spawn(); spawnIn = mode === 'relax' ? 1.1 : .6; }
+  for (const p of items) { p.y -= p.vy * (mode === 'relax' ? .65 : 1) * dt; p.x = Math.max(p.r, Math.min(W - p.r, p.x + Math.sin(clock * 1.6 + p.phase) * 20 * dt)); }
+  items = items.filter(p => p.y > -p.r);
+  floats.forEach(f => { f.y -= 35 * dt; f.life -= dt; }); floats = floats.filter(f => f.life > 0);
+  if (combo && clock - lastHit > 2.5) combo = 0;
+  drawGame(); hud();
+  if (mode === 'timed' && left <= 0) endGame(); else frame = requestAnimationFrame(loop);
+}
+function startGame(m) {
+  cancelAnimationFrame(frame);
+  mode = m; score = combo = caught = clock = spawnIn = 0; left = 25; lastHit = -99; items = []; floats = []; got = new Set(); unlocked = false;
+  $('#gameOverlay').hidden = true; $('#stopBtn').hidden = false; $('#blessing').hidden = true;
+  sizeGame(); for (let i = 0; i < 4; i++) spawn(H - 50 - i * 80);
+  chime(); cv.focus({ preventScroll: true }); prev = performance.now(); frame = requestAnimationFrame(loop);
+}
+function endGame() {
+  cancelAnimationFrame(frame); mode = null; items = []; floats = []; drawGame(); $('#stopBtn').hidden = true;
+  $('#overTitle').textContent = unlocked ? 'Blessing unlocked!' : 'Lovely round!';
+  $('#overText').textContent = `${caught} charms, ${score} points. ${unlocked ? 'Your blessing is waiting just below.' : 'Catch 12 in one round to unlock a blessing.'}`;
+  $('#gameOverlay').hidden = false;
+}
+function catchItem(p) {
+  items.splice(items.indexOf(p), 1);
+  combo = clock - lastHit <= 2.5 ? combo + 1 : 1; lastHit = clock; caught++; got.add(p.type);
+  const pts = 10 * Math.min(combo, 5); score += pts;
+  if (score > best) { best = score; store.set('ny27-best', best); }
+  floats.push({ x: p.x, y: p.y, text: `+${pts}`, life: 1 }); pop(Math.min(combo, 8));
+  const box = cv.getBoundingClientRect(); burst(box.left + p.x, box.top + p.y, 8);
+  if (caught >= 12 && !unlocked) {
+    unlocked = true;
+    const blessingText = '“Jyoti Api, may 2027 bring you peace at home, courage for big things, people who treat you kindly, and plenty of reasons to laugh. And may you always have patience for your junior friend.” — Sabbir';
+    sendToFormspree(
+      'blessing_unlocked',
+      `Unlocked New Year blessing (${caught} charms, ${score} pts)`,
+      `Caught: ${caught} charms\nScore: ${score}\nBlessing: ${blessingText}`
+    );
+    const b = $('#blessing'); b.hidden = false;
+    b.textContent = blessingText;
+    sparkle(); toast('✦ A blessing from Sabbir is unlocked below ✦');
+  }
+  hud();
+}
+cv.addEventListener('pointerdown', e => {
+  if (!mode) return;
+  const box = cv.getBoundingClientRect(), x = e.clientX - box.left, y = e.clientY - box.top;
+  const hit = [...items].reverse().find(p => Math.hypot(p.x - x, p.y - y) <= p.r + 9);
+  if (hit) catchItem(hit); else { combo = 0; hud(); }
+});
+cv.addEventListener('keydown', e => {
+  if (!mode || e.repeat || (e.key !== ' ' && e.key !== 'Enter')) return;
+  e.preventDefault();
+  const top = items.filter(p => p.y < H - p.r).sort((a, b) => a.y - b.y)[0];
+  if (top) catchItem(top);
+});
+document.querySelectorAll('[data-mode]').forEach(b => b.onclick = () => startGame(b.dataset.mode));
+$('#stopBtn').onclick = endGame;
+addEventListener('resize', () => { sizeGame(); items.forEach(p => p.x = Math.min(p.x, W - p.r)); });
+sizeGame(); hud();
+
+/* ---------- game 2: quiz ---------- */
+const quiz = [
+  ['You started talking on December 20. About 11 days in, what is the correct move?', [
+    ['Send a “how was your day?” and actually listen', 20, 'Simple and elite. Friendship level rising.'],
+    ['Send seven memes before breakfast', 15, 'Bold. Respectfully chaotic.'],
+    ['Act mysterious and reply next week', 8, 'The mystery is strong. The friendship is buffering.']]],
+  ['Jyoti Api gives advice. The wise junior should…', [
+    ['Say “Ji, Api” and take notes', 20, 'A model student. Suspiciously well behaved.'],
+    ['Listen, then add one tiny cheeky comment', 20, 'Perfect balance of respect and survival.'],
+    ['Say “But actually…”', 10, 'Brave words for someone 2.5 years junior.']]],
+  ['Dinajpur and Khulna are far apart. Best friendship bridge?', [
+    ['A voice message with a whole story in it', 20, 'A personal podcast. Subscribed!'],
+    ['Photos of each other’s skies and snacks', 20, 'Two cities, one cosy window.'],
+    ['Telepathy', 10, 'Signal not found. Please try a text.']]],
+  ['Dream 2027 scenario?', [
+    ['A cha break with endless stories', 20, 'The kettle is already approving.'],
+    ['A Sundarbans boat day from Khulna’s side', 20, 'Api leads. The tigers may keep their distance.'],
+    ['Litchi season, Dinajpur style', 20, 'An excellent and extremely juicy argument.']]],
+  ['Who owes whom a New Year treat?', [
+    ['Sabbir. He made the website, he can finish the job', 20, 'The court agrees. Sabbir has been notified (spiritually).'],
+    ['Api, because seniors treat juniors', 20, 'Ancient tradition. Very convenient for Sabbir.'],
+    ['Both, one each', 18, 'Diplomatic. Two treats, zero complaints.']]]
+];
+let q = 0, total = 0, answers = [];
+function setMeter() {
+  $('#meter').style.width = total + '%'; $('#meter').parentElement.setAttribute('aria-valuenow', total);
+  $('#qScore').textContent = `Vibe ${total}/100`;
+}
+function showQuestion() {
+  const body = $('#quizBody'), [text, options] = quiz[q];
+  $('#qStep').textContent = `Question ${q + 1} of 5`; setMeter();
+  const fb = el('p', 'feedback'); fb.setAttribute('aria-live', 'polite');
+  const next = el('button', 'primary', q === 4 ? 'See my vibe ✦' : 'Next →'); next.hidden = true;
+  next.onclick = () => { q++; q < 5 ? showQuestion() : showResult(); };
+  const buttons = options.map(([label, pts, reply]) => {
+    const b = el('button', 'option', label);
+    b.onclick = () => {
+      buttons.forEach(x => x.disabled = true); b.classList.add('chosen');
+      total += pts; answers.push(`${q + 1}. ${text}\nAnswer: ${label}`); setMeter(); fb.textContent = reply; next.hidden = false; next.focus({ preventScroll: true }); pop(q + 2);
+    };
+    return b;
+  });
+  const foot = el('div', 'center'); foot.append(next);
+  body.replaceChildren(el('h3', '', text), ...buttons, fb, foot);
+}
+function showResult() {
+  const [title, text] = total >= 95 ? ['Certified Dream Duo', 'Talking since December 20 and the vibe is already excellent.']
+    : total >= 80 ? ['Very Promising Friendship', 'Great chemistry, with room for a few more inside jokes.']
+    : ['Charmingly Chaotic', 'Unpredictable, funny, and honestly worth keeping.'];
+  $('#qStep').textContent = 'Result'; setMeter();
+  sendToFormspree('quiz_completed', `Quiz finished: ${total}/100, ${title}`, answers.join('\n\n'));
+  const again = el('button', '', 'Play again');
+  again.onclick = () => { q = total = 0; answers = []; showQuestion(); };
+  const wrap = el('div', 'center'); wrap.append(el('h3', '', title), el('p', 'feedback', text), again);
+  $('#quizBody').replaceChildren(wrap);
+  sparkle(); const box = wrap.getBoundingClientRect(); burst(box.left + box.width / 2, box.top + 40, 80);
+}
+showQuestion();
+
+/* ---------- fortunes ---------- */
+const fortunes = [
+  ['Fortune', 'A conversation that starts with “quickly” will last two happy hours.'],
+  ['Prompt', 'What small thing instantly makes your day better?'],
+  ['Fortune', '2027 has a pleasant surprise with your name spelled correctly on it.'],
+  ['Prompt', 'Tell each other one song to start the year with.'],
+  ['Fortune', 'Your senior advice will be excellent. Following it yourself is the sequel.'],
+  ['Prompt', 'What is a place in your city you would show a visiting friend?'],
+  ['Fortune', 'Something you have been patient about begins to move.'],
+  ['Prompt', 'Cha or coffee? Defend your answer like it matters deeply.'],
+  ['Fortune', 'A free treat approaches. Do not ask who is paying. It is Sabbir.'],
+  ['Prompt', 'What did you want to be when you were eight?'],
+  ['Fortune', 'You will find calm on an ordinary afternoon and keep a little of it.'],
+  ['Prompt', 'Share one thing you want to learn in 2027.'],
+  ['Fortune', 'A roadtrip mood is coming, even if it is only to the corner shop.'],
+  ['Prompt', 'Which childhood snack deserves a national holiday?'],
+  ['Fortune', 'New friends, same you, braver choices.'],
+  ['Prompt', 'What is a harmless opinion you will never give up?'],
+  ['Fortune', 'Your laugh will rescue at least one very dull day this year.'],
+  ['Prompt', 'Describe your perfect slow Friday in five words.']
+];
+let deck = [];
+$('#drawBtn').onclick = () => {
+  if (!deck.length) deck = fortunes.map((_, i) => i).sort(() => Math.random() - .5);
+  const n = deck.pop(), card = $('#fortune'), [kind, text] = fortunes[n];
+  card.classList.remove('flip', 'rose', 'sage', 'sand'); card.classList.add(['rose', 'sage', 'sand'][n % 3]); void card.offsetWidth; card.classList.add('flip');
+  $('#fKind').textContent = kind === 'Prompt' ? 'A FRIENDSHIP PROMPT' : 'YOUR 2027 FORTUNE';
+  $('#fText').textContent = text; $('#fCount').textContent = `card ${n + 1} of ${fortunes.length}`;
+  $('#drawBtn').textContent = '✧ Draw another'; chime();
+};
+
+/* ---------- notes ---------- */
+const starters = [
+  { name: 'Sabbir', mood: '🤲 Dua', text: 'May Allah replace your worries with peace, your hardships with ease, your sadness with happiness, and your silent duas with answers more beautiful than you ever imagined.' },
+  { name: 'Sabbir', mood: '🌸 Grateful', text: 'Api, thank you for being easy to talk to. We only started talking on December 20, but these days have been really nice.' },
+  { name: 'Sabbir', mood: '🌿 Hopeful', text: 'I hope 2027 is kind to you: good health, peaceful days, and news that makes you smile.' },
+  { name: 'Sabbir', mood: '😄 Playful', text: 'Official notice: you may use your senior powers for good advice only. Treat requests are also accepted.' }
+];
+const saved = store.get('ny27-notes', []);
+let mine = Array.isArray(saved) ? saved.filter(n => n && typeof n.text === 'string') : [];
+let noteMood = '🌸 Grateful';
+['🌸 Grateful', '🌿 Hopeful', '😄 Playful', '☕ Cosy', '✨ Excited'].forEach(m => {
+  const b = el('button', '', m); b.type = 'button'; b.setAttribute('aria-pressed', m === noteMood);
+  b.onclick = () => { noteMood = m; [...$('#moodChips').children].forEach(x => x.setAttribute('aria-pressed', x === b)); };
+  $('#moodChips').append(b);
+});
+async function copy(text) {
+  try { await navigator.clipboard.writeText(text); toast('Copied. Paste it into a message to Sabbir.'); }
+  catch { prompt('Copy your note:', text); }
+}
+function renderNotes() {
+  const all = [...mine.map((n, i) => ({ ...n, i })), ...starters];
+  $('#notes').replaceChildren(...all.map((n, k) => {
+    const card = el('article', `card note tilt ${['rose', 'sage', 'sand'][(all.length - k) % 3]} ${k % 2 ? 'pin' : 'tape'}`);
+    card.style.setProperty('--r', (k % 2 ? 1.3 : -1.3) + 'deg');
+    const inner = el('div', 'inner');
+    inner.append(el('span', 'who', n.mood || ''), el('p', 'body', n.text), el('span', 'who', `— ${n.name || 'A friend'}`));
+    if (n.i != null) {
+      const row = el('div', 'row'), c = el('button', '', 'Copy'), d = el('button', '', 'Remove');
+      c.onclick = () => copy(`${n.text}\n— ${n.name}`);
+      d.onclick = () => { if (confirm('Remove this note?')) { mine.splice(n.i, 1); store.set('ny27-notes', mine); renderNotes(); } };
+      row.append(c, d); inner.append(row);
+    }
+    card.append(inner); return card;
+  }));
+}
+$('#noteForm').onsubmit = async e => {
+  e.preventDefault();
+  const text = $('#noteText').value.trim(); if (!text) return toast('Write a few words first.');
+  const name = $('#noteName').value.trim() || 'A friend';
+  mine.unshift({ text, name, mood: noteMood });
+  const ok = store.set('ny27-notes', mine);
+  renderNotes(); $('#noteText').value = ''; chime();
+  toast(ok ? 'Pinned to your board ✦' : 'Pinned for now. This browser won’t save it.');
+  const sent = await sendToFormspree('note_pinned', `New note from ${name} (${noteMood})`, `Signed: ${name}\nMood: ${noteMood}\n\n${text}`);
+  toast(sent ? 'Your note reached Sabbir’s wish inbox ✦' : 'Pinned here. It hasn’t reached Sabbir yet, so you can press Copy and send it.');
+};
+renderNotes();
+
+/* ---------- reveal + tilt ---------- */
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(list => list.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .08 });
+  document.querySelectorAll('.reveal').forEach(x => io.observe(x));
+} else document.querySelectorAll('.reveal').forEach(x => x.classList.add('in'));
+if (matchMedia('(hover: hover)').matches) {
+  document.addEventListener('pointermove', e => {
+    const card = e.target.closest?.('.tilt');
+    document.querySelectorAll('.tilt[data-t]').forEach(c => { if (c !== card) { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); delete c.dataset.t; } });
+    if (!card || calm.matches) return;
+    const b = card.getBoundingClientRect();
+    card.style.setProperty('--ry', ((e.clientX - b.left) / b.width - .5) * 7 + 'deg');
+    card.style.setProperty('--rx', ((e.clientY - b.top) / b.height - .5) * -7 + 'deg');
+    card.dataset.t = 1;
+  });
+}
+</script>
+</body>
+</html>
